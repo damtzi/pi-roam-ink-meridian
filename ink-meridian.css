@@ -1,0 +1,169 @@
+/* Ink Meridian, from Rex's own theme (text #ccd6ea and its 16 colours), as Pi Roam's dark theme; its background
+ * #101623 is split into a darker page and a lighter frame around it, and the steps between are mixed to match. Light mode keeps Pi's colours. `:root:root` outranks the brand's tokens whatever
+ * order the stylesheets load in. The two dark blocks are the same: Theme set to Dark, and System on a dark device. */
+:root:root[data-color-scheme="dark"] {
+	--primitive-color-graphite-200: #b9c5db;
+	--primitive-color-graphite-300: #94a2bd;
+	--primitive-color-graphite-400: #66748f;
+	--primitive-color-graphite-520: #4d5b78;
+	--primitive-color-graphite-560: #465370;
+	--primitive-color-graphite-600: #3f4b66;
+	--primitive-color-graphite-700: #26314a;
+	--primitive-color-graphite-740: #26365a;
+	--primitive-color-graphite-770: #242f48;
+	--primitive-color-graphite-800: #1c2537;
+	--primitive-color-graphite-880: #0d121c;
+	--primitive-color-graphite-900: #182031;
+	--primitive-color-cerulian-blue-200: #b3ccf8;
+	--primitive-color-cerulian-blue-300: #8db0f2;
+	--primitive-color-cerulian-blue-400: #6f96e8;
+	--primitive-color-cerulian-blue-420: #83a8f2;
+	--primitive-color-cerulian-blue-460: #6f96e8;
+	--primitive-color-cerulian-blue-500: #5f87dc;
+	--primitive-color-cerulian-blue-520: #4c70c0;
+	--primitive-color-cerulian-blue-560: #456ab8;
+	--primitive-color-cerulian-blue-600: #3d60aa;
+	--primitive-color-cerulian-blue-740: #26365a;
+	--primitive-color-cerulian-blue-770: #212f4f;
+	--primitive-color-cerulian-blue-800: #1b2742;
+	--primitive-color-coral-red-200: #f3b0b8;
+	--primitive-color-coral-red-300: #ec8b97;
+	--primitive-color-coral-red-400: #de6e7c;
+	--primitive-color-coral-red-520: #b5505e;
+	--primitive-color-coral-red-560: #aa4855;
+	--primitive-color-coral-red-600: #9e404d;
+	--primitive-color-coral-red-740: #4b2b39;
+	--primitive-color-coral-red-770: #402532;
+	--primitive-color-coral-red-800: #35202c;
+	--primitive-color-turquoise-green-200: #b5e2c0;
+	--primitive-color-turquoise-green-300: #98d4a7;
+	--primitive-color-turquoise-green-400: #7cbf8e;
+	--primitive-color-turquoise-green-520: #437f55;
+	--primitive-color-turquoise-green-560: #3d764e;
+	--primitive-color-turquoise-green-600: #376d47;
+	--primitive-color-turquoise-green-740: #28443c;
+	--primitive-color-turquoise-green-770: #223933;
+	--primitive-color-turquoise-green-800: #1c2f2d;
+	--primitive-color-cream-yellow-200: #f0d9ac;
+	--primitive-color-cream-yellow-300: #e9c78c;
+	--primitive-color-cream-yellow-400: #d9b06e;
+	--primitive-color-cream-yellow-520: #8d6a2c;
+	--primitive-color-cream-yellow-560: #836227;
+	--primitive-color-cream-yellow-600: #795a22;
+	--primitive-color-cream-yellow-740: #463d2e;
+	--primitive-color-cream-yellow-770: #3a3329;
+	--primitive-color-cream-yellow-800: #2f2b26;
+	--primitive-color-amethyst-violet-200: #cfbdf2;
+	--primitive-color-amethyst-violet-300: #bda3ec;
+	--primitive-color-amethyst-violet-400: #a687e0;
+	--primitive-color-calamine-blue-200: #aee0ec;
+	--primitive-color-calamine-blue-300: #87cee2;
+	--primitive-color-calamine-blue-400: #67b7cf;
+	--semantic-color-background-fill-ghost-active: rgb(111 150 232 / 0.2);
+	--semantic-color-background-fill-ghost-hover: rgb(111 150 232 / 0.11);
+	--semantic-color-background-fill-ghost-neutral-active: rgb(141 176 242 / 0.17);
+	--semantic-color-background-fill-ghost-neutral-hover: rgb(141 176 242 / 0.09);
+	--semantic-color-background-activity: rgb(141 176 242 / 0.05);
+	--semantic-color-border-edge: rgb(141 176 242 / 0.14);
+	--semantic-color-focus-halo: rgb(111 150 232 / 0.4);
+	--semantic-color-text-primary: #ccd6ea;
+	--semantic-color-text-code: #ccd6ea;
+	--semantic-color-text-code-comment: #7f8da9;
+	--semantic-color-text-code-punctuation: #94a2bd;
+	--semantic-color-text-code-keyword: #bda3ec;
+	--semantic-color-text-code-function: #8db0f2;
+	--semantic-color-text-code-string: #98d4a7;
+	--semantic-color-text-code-number: #e9c78c;
+	--semantic-color-text-code-type: #87cee2;
+	--semantic-color-text-code-variable: #ccd6ea;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:root:not([data-color-scheme]) {
+		--primitive-color-graphite-200: #b9c5db;
+		--primitive-color-graphite-300: #94a2bd;
+		--primitive-color-graphite-400: #66748f;
+		--primitive-color-graphite-520: #4d5b78;
+		--primitive-color-graphite-560: #465370;
+		--primitive-color-graphite-600: #3f4b66;
+		--primitive-color-graphite-700: #26314a;
+		--primitive-color-graphite-740: #26365a;
+		--primitive-color-graphite-770: #242f48;
+		--primitive-color-graphite-800: #1c2537;
+		--primitive-color-graphite-880: #0d121c;
+		--primitive-color-graphite-900: #182031;
+		--primitive-color-cerulian-blue-200: #b3ccf8;
+		--primitive-color-cerulian-blue-300: #8db0f2;
+		--primitive-color-cerulian-blue-400: #6f96e8;
+		--primitive-color-cerulian-blue-420: #83a8f2;
+		--primitive-color-cerulian-blue-460: #6f96e8;
+		--primitive-color-cerulian-blue-500: #5f87dc;
+		--primitive-color-cerulian-blue-520: #4c70c0;
+		--primitive-color-cerulian-blue-560: #456ab8;
+		--primitive-color-cerulian-blue-600: #3d60aa;
+		--primitive-color-cerulian-blue-740: #26365a;
+		--primitive-color-cerulian-blue-770: #212f4f;
+		--primitive-color-cerulian-blue-800: #1b2742;
+		--primitive-color-coral-red-200: #f3b0b8;
+		--primitive-color-coral-red-300: #ec8b97;
+		--primitive-color-coral-red-400: #de6e7c;
+		--primitive-color-coral-red-520: #b5505e;
+		--primitive-color-coral-red-560: #aa4855;
+		--primitive-color-coral-red-600: #9e404d;
+		--primitive-color-coral-red-740: #4b2b39;
+		--primitive-color-coral-red-770: #402532;
+		--primitive-color-coral-red-800: #35202c;
+		--primitive-color-turquoise-green-200: #b5e2c0;
+		--primitive-color-turquoise-green-300: #98d4a7;
+		--primitive-color-turquoise-green-400: #7cbf8e;
+		--primitive-color-turquoise-green-520: #437f55;
+		--primitive-color-turquoise-green-560: #3d764e;
+		--primitive-color-turquoise-green-600: #376d47;
+		--primitive-color-turquoise-green-740: #28443c;
+		--primitive-color-turquoise-green-770: #223933;
+		--primitive-color-turquoise-green-800: #1c2f2d;
+		--primitive-color-cream-yellow-200: #f0d9ac;
+		--primitive-color-cream-yellow-300: #e9c78c;
+		--primitive-color-cream-yellow-400: #d9b06e;
+		--primitive-color-cream-yellow-520: #8d6a2c;
+		--primitive-color-cream-yellow-560: #836227;
+		--primitive-color-cream-yellow-600: #795a22;
+		--primitive-color-cream-yellow-740: #463d2e;
+		--primitive-color-cream-yellow-770: #3a3329;
+		--primitive-color-cream-yellow-800: #2f2b26;
+		--primitive-color-amethyst-violet-200: #cfbdf2;
+		--primitive-color-amethyst-violet-300: #bda3ec;
+		--primitive-color-amethyst-violet-400: #a687e0;
+		--primitive-color-calamine-blue-200: #aee0ec;
+		--primitive-color-calamine-blue-300: #87cee2;
+		--primitive-color-calamine-blue-400: #67b7cf;
+		--semantic-color-background-fill-ghost-active: rgb(111 150 232 / 0.2);
+		--semantic-color-background-fill-ghost-hover: rgb(111 150 232 / 0.11);
+		--semantic-color-background-fill-ghost-neutral-active: rgb(141 176 242 / 0.17);
+		--semantic-color-background-fill-ghost-neutral-hover: rgb(141 176 242 / 0.09);
+		--semantic-color-background-activity: rgb(141 176 242 / 0.05);
+		--semantic-color-border-edge: rgb(141 176 242 / 0.14);
+		--semantic-color-focus-halo: rgb(111 150 232 / 0.4);
+		--semantic-color-text-primary: #ccd6ea;
+		--semantic-color-text-code: #ccd6ea;
+		--semantic-color-text-code-comment: #7f8da9;
+		--semantic-color-text-code-punctuation: #94a2bd;
+		--semantic-color-text-code-keyword: #bda3ec;
+		--semantic-color-text-code-function: #8db0f2;
+		--semantic-color-text-code-string: #98d4a7;
+		--semantic-color-text-code-number: #e9c78c;
+		--semantic-color-text-code-type: #87cee2;
+		--semantic-color-text-code-variable: #ccd6ea;
+	}
+}
+
+/* Inline code in answers in Rex's violet; code blocks keep their syntax colours. */
+:root[data-color-scheme="dark"] [data-transcript-markdown] :not(pre) > code {
+	color: var(--primitive-color-amethyst-violet-300);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) [data-transcript-markdown] :not(pre) > code {
+		color: var(--primitive-color-amethyst-violet-300);
+	}
+}

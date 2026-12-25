@@ -1,0 +1,37 @@
+/* Paper Mono (github.com/paper-design/paper-mono, SIL Open Font License 1.1), shipped with the plugin so phones and
+ * browsers that hide installed fonts show it too. Everything monospaced follows the code font token. */
+@font-face {
+	font-family: "Paper Mono";
+	src: url("./fonts/PaperMono-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Paper Mono";
+	src: url("./fonts/PaperMono-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Paper Mono";
+	src: url("./fonts/PaperMono-SemiBold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Paper Mono";
+	src: url("./fonts/PaperMono-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root:root {
+	--semantic-font-family-code: "Paper Mono", var(--primitive-font-family-mono);
+}

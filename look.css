@@ -1,0 +1,181 @@
+/* The page's shape: the sidebar and the window's bar are one frame, and the main area a panel set into it with round
+ * corners, dark in dark mode and light in light mode; the message box stands off the panel. Rounder corners and quieter
+ * lines throughout. Pi's own marks (`data-coding-app`, `data-composer-field`, ...) name the parts: were one to go, that
+ * part looks as Pi draws it. */
+
+:root:root {
+	--semantic-dimension-radius-small: 0.375rem;
+	--semantic-dimension-radius-medium: 0.5rem;
+	--semantic-dimension-radius-large: 0.875rem;
+
+	--ink-frame: var(--primitive-color-graphite-60);
+	--ink-gap: 0.5rem;
+
+	/* Corners set into the panel's share its centre: each edge inwards takes its distance off the radius (the CSS
+	 * spec's rule for a border's inner edge, css-backgrounds-3 "Corner Shaping"), never below none. The gap must be the
+	 * same above and beside the pill, or the two curves part. */
+	--ink-panel-radius: var(--semantic-dimension-radius-large);
+	--ink-pill-gap: 0.3125rem;
+	--ink-pill-radius: max(
+		0px,
+		var(--ink-panel-radius) -
+		var(--semantic-dimension-border-width-small) -
+		var(--ink-pill-gap)
+	);
+}
+
+:root:root[data-color-scheme="dark"] {
+	--ink-frame: var(--semantic-color-background-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:root:not([data-color-scheme]) {
+		--ink-frame: var(--semantic-color-background-surface);
+	}
+}
+
+/* The frame: the sidebar or a phone's drawer, and on a desktop the bar and what shows around the panel. */
+[data-coding-sidebar][data-coding-sidebar],
+[role="dialog"]:has([data-coding-rail-foot]),
+[data-frame]:has([data-coding-app="desktop"]),
+[data-frame]:has([data-coding-app="desktop"]) > header:not([data-top-bar="row"]) {
+	background: var(--ink-frame);
+}
+
+[data-coding-sidebar][data-coding-sidebar],
+[role="dialog"]:has([data-coding-rail-foot]) {
+	--semantic-color-background-canvas: var(--ink-frame);
+}
+
+/* Collapsed beside a session's tabs, Pi draws the tab band's fill and lines across it: named as closely as Pi does. */
+[data-coding-app] [data-coding-sidebar][data-coding-sidebar][data-collapsed][data-collapsed] {
+	background: var(--ink-frame);
+	border-color: transparent;
+	border-image: none;
+}
+
+[data-coding-sidebar][data-coding-sidebar] {
+	border-color: transparent;
+	border-image: none;
+}
+
+[data-frame]:has([data-coding-app="desktop"]) > header,
+[data-coding-rail-foot][data-coding-rail-foot] {
+	border-color: transparent;
+}
+
+[data-coding-sidebar] + :not(main) {
+	--semantic-color-border-secondary: transparent;
+}
+
+/* The panel. Under a bar of its own (the desktop app) it starts at the bar's foot; where the page shares the window's
+ * top row (a browser) it leaves its gap there too, and the row's controls come down with it. */
+[data-coding-app="desktop"] > main {
+	overflow: clip;
+	margin: 0 var(--ink-gap) var(--ink-gap) 0;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-edge);
+	border-radius: var(--ink-panel-radius);
+	background: var(--semantic-color-background-canvas);
+}
+
+[data-frame][data-bar="row"] [data-coding-app="desktop"] > main {
+	margin-block-start: var(--ink-gap);
+}
+
+[data-frame][data-bar="row"]:has([data-coding-app="desktop"]) > header[data-top-bar="row"] {
+	translate: calc(-1 * var(--ink-gap)) var(--ink-gap);
+}
+
+/* A session's tabs: on the panel itself, the one in use a filled pill. */
+[data-pane-tabs][data-pane-tabs] {
+	--tab-edge: transparent;
+
+	background: var(--semantic-color-background-canvas);
+}
+
+/* In a browser's shared row Pi leaves room above the tabs: they fill the row instead, for the same gap all round. */
+[data-title-row="up"] [data-top-band] {
+	--tab-height: var(--title-row-block-size);
+}
+
+[data-pane-tabs] [data-pane-tab][data-pane-tab] {
+	background: none;
+}
+
+[data-pane-tabs] [data-pane-tab][data-pane-tab]::before {
+	inset: var(--ink-pill-gap) 0 var(--ink-pill-gap) var(--ink-pill-gap);
+	z-index: -1;
+	border: 0;
+	border-radius: var(--ink-pill-radius);
+}
+
+/* The pill starts a gap into the tab: so do its words, to stay in its middle. */
+[data-pane-tabs] [data-pane-tab] > [role="tab"][role="tab"] {
+	padding-inline-start: calc(var(--pane-inset, 1rem) + var(--ink-pill-gap));
+}
+
+[data-coding-strip][data-coding-strip] span > [role="tab"][role="tab"] {
+	padding-inline-start: calc(var(--semantic-dimension-space-padding-medium) + 0.25rem);
+}
+
+[data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+/* The same tabs on a phone. */
+[data-coding-strip][data-coding-strip] {
+	--edge: transparent;
+
+	background: var(--semantic-color-background-canvas);
+}
+
+[data-coding-strip] span[data-active][data-active] {
+	background: none;
+}
+
+[data-coding-strip] span[data-active][data-active]::before {
+	inset: 0.25rem 0 0.25rem 0.25rem;
+	z-index: -1;
+	border: 0;
+	border-radius: var(--ink-pill-radius);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+/* The message box. */
+[data-composer][data-composer],
+[data-composer-field][data-composer-field] {
+	--composer-radius: 1.25rem;
+	--composer-padding: 0.5rem;
+}
+
+[data-composer-field][data-composer-field][data-composer-field] {
+	background: var(--semantic-color-background-fill-secondary);
+	transition: border-color var(--semantic-transition-feedback);
+}
+
+[data-composer-field][data-composer-field]:focus-within {
+	border-color: var(--semantic-color-border-primary);
+}
+
+[data-composer-field] [data-icon-button] {
+	border-radius: var(--semantic-dimension-radius-full);
+}
+
+[data-composer-field] [data-composer-send]:not([data-disabled], :disabled) {
+	background: var(--semantic-color-background-fill-primary);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+[data-composer-field] [data-composer-send]:not([data-disabled], :disabled):hover {
+	background: var(--semantic-color-background-fill-primary-hover);
+}
+
+/* What you said: a rounder bubble. */
+[data-transcript-user] > * {
+	border-radius: var(--semantic-dimension-radius-large);
+}
+
+/* Your name in the title bar: quiet, as the controls beside it. */
+[data-account]:not(:hover, :focus-visible) {
+	color: var(--semantic-color-text-secondary);
+}
