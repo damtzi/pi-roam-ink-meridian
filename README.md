@@ -34,7 +34,7 @@ npm run check
 
 ## Goes well with
 
-- [Damitzi's tweaks](https://github.com/damtzi/pi-roam-tweaks): sidebar headings and motion, Inbox at the top, ⌘, for Settings
+- [Sidebar tweaks](https://github.com/damtzi/pi-roam-sidebar-tweaks): sidebar headings and motion, Inbox at the top, ⌘, for Settings
 - [To do](https://github.com/damtzi/pi-roam-todo): a to-do list that starts sessions
 - [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects
 
