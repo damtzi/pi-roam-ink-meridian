@@ -7,6 +7,7 @@ A dark theme for [Pi Roam](https://pi.dev), after the Ink Meridian theme of the 
 - **Ink colours** for dark mode: a near-black chat, a lighter navy frame around it, and code in Ink Meridian's own hues.
 - **An inset panel:** the main area is a rounded panel set into the sidebar and title bar, with tabs as pills and a
   rounded message box. Light mode keeps Pi's colours and gets the same shapes.
+- **Slim scrollbars** in slate, without a track.
 - **Paper Mono** for code, diffs and terminals, shipped with the plugin so phones show it too.
 
 Set **Theme** to Dark, or to System on a dark device.
