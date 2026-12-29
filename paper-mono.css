@@ -32,6 +32,8 @@
 	font-display: swap;
 }
 
-:root:root {
-	--semantic-font-family-code: "Paper Mono", var(--primitive-font-family-mono);
+:root:is(:not([data-pi-theme]), [data-pi-theme="damitzi.ink-meridian"]) {
+	& {
+		--semantic-font-family-code: "Paper Mono", var(--primitive-font-family-mono);
+	}
 }

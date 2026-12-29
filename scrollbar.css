@@ -2,62 +2,64 @@
  * trackpad (a touch screen's are better as they are), and never where Pi hides them (its own rules are nearer). Pi's own
  * drawn ones, in the sidebar, menus and the message box, are slim already. */
 
-:root:root {
-	--ink-scrollbar: var(--primitive-color-graphite-200);
-	--ink-scrollbar-hover: var(--primitive-color-graphite-300);
-}
+:root:is(:not([data-pi-theme]), [data-pi-theme="damitzi.ink-meridian"]) {
+	& {
+		--ink-scrollbar: var(--primitive-color-graphite-200);
+		--ink-scrollbar-hover: var(--primitive-color-graphite-300);
+	}
 
-:root:root[data-color-scheme="dark"] {
-	--ink-scrollbar: var(--primitive-color-graphite-600);
-	--ink-scrollbar-hover: var(--primitive-color-graphite-520);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:root:not([data-color-scheme]) {
+	&[data-color-scheme="dark"] {
 		--ink-scrollbar: var(--primitive-color-graphite-600);
 		--ink-scrollbar-hover: var(--primitive-color-graphite-520);
 	}
-}
 
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-	::-webkit-scrollbar {
-		inline-size: 11px;
-		block-size: 11px;
+	@media (prefers-color-scheme: dark) {
+		&:not([data-color-scheme]) {
+			--ink-scrollbar: var(--primitive-color-graphite-600);
+			--ink-scrollbar-hover: var(--primitive-color-graphite-520);
+		}
 	}
 
-	::-webkit-scrollbar,
-	::-webkit-scrollbar-track,
-	::-webkit-scrollbar-corner {
-		background: transparent;
+	@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+		::-webkit-scrollbar {
+			inline-size: 11px;
+			block-size: 11px;
+		}
+
+		::-webkit-scrollbar,
+		::-webkit-scrollbar-track,
+		::-webkit-scrollbar-corner {
+			background: transparent;
+		}
+
+		/* 7px of pill, 2px off each side: the border is see-through and clips the fill. */
+		::-webkit-scrollbar-thumb {
+			min-block-size: 40px;
+			min-inline-size: 40px;
+			border: 2px solid transparent;
+			border-radius: 999px;
+			background: var(--ink-scrollbar) padding-box;
+		}
+
+		::-webkit-scrollbar-thumb:is(:hover, :active) {
+			background-color: var(--ink-scrollbar-hover);
+		}
+
+		/* The bar takes its room: as much at the other side, so the chat stays in line with the message box below it. */
+		[data-transcript-scroller] {
+			scrollbar-gutter: stable both-edges;
+		}
+
+		/* Long code in a chat fades at its edge already; a bar in every block would only crowd it. */
+		[data-transcript-scroller] ::-webkit-scrollbar:horizontal {
+			display: none;
+		}
 	}
 
-	/* 7px of pill, 2px off each side: the border is see-through and clips the fill. */
-	::-webkit-scrollbar-thumb {
-		min-block-size: 40px;
-		min-inline-size: 40px;
-		border: 2px solid transparent;
-		border-radius: 999px;
-		background: var(--ink-scrollbar) padding-box;
-	}
-
-	::-webkit-scrollbar-thumb:is(:hover, :active) {
-		background-color: var(--ink-scrollbar-hover);
-	}
-
-	/* The bar takes its room: as much at the other side, so the chat stays in line with the message box below it. */
-	[data-transcript-scroller] {
-		scrollbar-gutter: stable both-edges;
-	}
-
-	/* Long code in a chat fades at its edge already; a bar in every block would only crowd it. */
-	[data-transcript-scroller] ::-webkit-scrollbar:horizontal {
-		display: none;
-	}
-}
-
-/* Firefox has no such parts: its own, slim and in the same colour. */
-@supports not selector(::-webkit-scrollbar) {
-	:root {
-		scrollbar-color: var(--ink-scrollbar) transparent;
+	/* Firefox has no such parts: its own, slim and in the same colour. */
+	@supports not selector(::-webkit-scrollbar) {
+		& {
+			scrollbar-color: var(--ink-scrollbar) transparent;
+		}
 	}
 }

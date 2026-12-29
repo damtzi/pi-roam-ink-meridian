@@ -10,7 +10,8 @@ A dark theme for [Pi Roam](https://pi.dev), after the Ink Meridian theme of the 
 - **Slim scrollbars** in slate, without a track.
 - **Paper Mono** for code, diffs and terminals, shipped with the plugin so phones show it too.
 
-Set **Theme** to Dark, or to System on a dark device.
+Set **Theme** to Dark, or to System on a dark device. With [Themes](https://github.com/damtzi/pi-roam-themes) it is one
+choice beside Pi's own look; without it, it shows as long as it is on.
 
 ## Install
 
@@ -24,7 +25,7 @@ Turn it off on the Plugins page at any time.
 
 ## Compatibility
 
-Made on Pi Roam 1.10 and tested on 1.11. It restyles Pi's pages by their design tokens and marks, which are no stable API: a Pi Roam update may change parts of the look.
+Made on Pi Roam 1.10 and tested on 1.11 and 1.12. It restyles Pi's pages by their design tokens and marks, which are no stable API: a Pi Roam update may change parts of the look.
 
 ## Development
 
@@ -35,9 +36,12 @@ npm run check
 
 ## Goes well with
 
-- [Sidebar with a little taste](https://github.com/damtzi/pi-roam-sidebar-with-a-little-taste): sidebar headings and motion, Inbox at the top, ⌘, for Settings
+- [Themes](https://github.com/damtzi/pi-roam-themes): pick between Pi's own look and installed themes
+- [Sidebar with a little taste](https://github.com/damtzi/pi-roam-sidebar-with-a-little-taste): a sidebar of sections that fold, Inbox at the top, ⌘B and ⌘,
+- [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects, with icons of your own
 - [To do](https://github.com/damtzi/pi-roam-todo): a to-do list that starts sessions
-- [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects
+- [Usage](https://github.com/damtzi/pi-roam-usage): how much of your Claude and ChatGPT plans is used
+- [About Pi Roam](https://github.com/damtzi/pi-roam-about): your version of Pi Roam, and whether there is a newer one
 
 ## License
 

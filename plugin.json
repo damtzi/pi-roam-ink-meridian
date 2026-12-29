@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "damitzi.ink-meridian",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"title": "Ink Meridian",
 	"description": "Ink Meridian, Rex's dark theme, as Pi Roam's dark mode, with Paper Mono for code, diffs and terminals."
 }
